@@ -7,6 +7,7 @@ class RendererUpdates {
     this.dirty = false;
     this.warning = null;
     this.notificationId = null;
+    this.page = null;
   }
   visible() {
     const window = this.getWindow();
@@ -31,6 +32,7 @@ class RendererUpdates {
     }
     this.dirty = true;
     if (event.type === 'open_notification') this.notificationId = event.id;
+    if (event.type === 'open_page') this.page = event.page;
     // Keep one actionable warning, without retaining old full state objects.
     const warning = event.notificationWarning || (event.type === 'notification_warning' ? event.message : null);
     if (warning) this.warning = warning;
@@ -48,6 +50,11 @@ class RendererUpdates {
       const id = this.notificationId;
       this.notificationId = null;
       this.getWindow().webContents.send('tracker:event', { type: 'open_notification', id });
+    }
+    if (this.page) {
+      const page = this.page;
+      this.page = null;
+      this.getWindow().webContents.send('tracker:event', { type: 'open_page', page });
     }
   }
 }

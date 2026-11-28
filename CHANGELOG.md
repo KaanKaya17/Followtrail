@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## Yayımlanmamış
+
+- **Tepsi menüsü kısayolları:** Sağ tık menüsünde **Bildirimler (3)** pencereyi doğrudan bildirimler sayfasında açar; **Tümünü okundu olarak işaretle** seçili hesabın bildirimlerini pencereyi açmadan okundu yapar. Menü ayrıca seçili hesabın son ve sonraki kontrol zamanını gösterir (bugünse yalnız saat).
+
 ## Windows 0.2.96 — 2026-11-28
 
 - **Tepside okunmamış bildirim sayısı:** Tepsi simgesindeki rozet, seçili hesabın okunmamış bildirimlerini 1–9 veya **9+** olarak gösterir; simgenin üzerine gelince tam sayı yazar. Bildirimler okununca rozet kalkar. Windows simgeyi **Gizli simgeler** (^) menüsüne aldıysa rozet o menü açıldığında görünür.

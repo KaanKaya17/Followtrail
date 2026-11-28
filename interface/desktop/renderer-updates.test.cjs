@@ -65,3 +65,12 @@ test('Native hide and minimize suspend local work and force a fresh resume even 
     s.window.emit(restore);assert.equal(s.sent.length,2);
   }
 });
+
+test('tray page shortcut during restore opens its page once after the fresh snapshot', () => {
+  const s = setup(); s.window.shown = false;
+  s.updates.send({ type: 'open_page', page: 'notifications' });
+  assert.equal(s.sent.length, 0);
+  s.window.shown = true; s.window.emit('show'); s.window.emit('restore');
+  assert.deepEqual(s.sent.map(([, event]) => event.type), ['resume', 'open_page']);
+  assert.deepEqual(s.sent[1][1], { type: 'open_page', page: 'notifications' });
+});

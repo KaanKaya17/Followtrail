@@ -8,7 +8,7 @@ In **Settings**, enable automatic profile checks and, if needed, automatic follo
 
 Followtrail can keep monitoring in the Windows system tray while the computer is awake and online. Locking Windows still allows checks if the machine stays awake. **Quit completely**, sleep and shutdown stop checks. A disconnected computer cannot perform new checks.
 
-A small badge on the tray icon shows the selected account’s unread notifications (1–9, or **9+**); hovering the icon shows the exact count. If Windows keeps the icon under **Show hidden icons** (^), the badge is visible when that menu is open; drag the icon to the taskbar to keep it in view.
+A small badge on the tray icon shows the selected account’s unread notifications (1–9, or **9+**); hovering the icon shows the exact count. If Windows keeps the icon under **Show hidden icons** (^), the badge is visible when that menu is open; drag the icon to the taskbar to keep it in view. Right-click the icon: **Notifications** opens the window on the notifications page, **Mark all as read** clears them without opening the window, and the menu shows the selected account’s last and next check times.
 
 ## Android
 

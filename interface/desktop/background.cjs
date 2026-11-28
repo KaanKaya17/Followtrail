@@ -7,6 +7,7 @@ class Background {
     image,
     badgeImage = () => null,
     showWindow,
+    openNotifications = showWindow,
     quit,
     backend,
     clock = () => Date.now() / 1000,
@@ -25,6 +26,7 @@ class Background {
     this.tray.on("click", showWindow);
     this.tray.on("double-click", showWindow);
     this.showWindow = showWindow;
+    this.openNotifications = openNotifications;
     this.quit = quit;
     this.update();
     this.timer = schedule(() => this.tick(), 5000);
@@ -70,8 +72,23 @@ class Background {
         this.badge = badge;
       }
     }
-    const menuState = JSON.stringify([enabled, selectedEnabled, this.backend.state?.activeAccountId, !!held, !!this.backend.ready, !!this.backend.busy, language, unread]);
+    // Selected-account timing, as on the overview's check status card.
+    const state = this.backend.state;
+    const accountId = state?.account?.id;
+    const lastAt = state?.account?.observedAt;
+    const monitor = state?.monitor || {};
+    const nextAt = state?.gate?.manualOnly || monitor.held || !monitor.enabled || !Number.isFinite(monitor.nextAt) ? null : monitor.nextAt;
+    const menuState = JSON.stringify([enabled, selectedEnabled, state?.activeAccountId, !!held, !!this.backend.ready, !!this.backend.busy, language, unread, accountId, lastAt, nextAt]);
     if (menuState === this.menuState) return;
+    const time = (value) => {
+      if (!value) return null;
+      const at = new Date(value * 1000);
+      const today = at.toDateString() === new Date(this.clock() * 1000).toDateString();
+      return today
+        ? new Intl.DateTimeFormat(i18n.locale(language), { timeStyle: "short" }).format(at)
+        : i18n.formats(language).date.format(at);
+    };
+    const idle = !this.backend.ready || this.backend.busy;
     const status = !this.backend.ready
       ? t("Yerel hizmet hazır değil")
       : !enabled
@@ -83,12 +100,29 @@ class Background {
     this.tray.setContextMenu(
       this.Menu.buildFromTemplate([
         { label: t("Followtrail'i aç"), click: this.showWindow },
+        { label: unread ? `${t("Bildirimler")} (${unread})` : t("Bildirimler"), click: this.openNotifications },
+        {
+          label: t("Tümünü okundu olarak işaretle"),
+          enabled: !!unread && !!accountId && !idle,
+          click: async () => {
+            try {
+              await this.backend.command("read_all_notifications", { accountId });
+            } finally {
+              this.update();
+            }
+          },
+        },
+        { type: "separator" },
         { label: status, enabled: false },
+        ...(accountId ? [
+          { label: `${t("Son kontrol")}: ${time(lastAt) || t("Henüz yok")}`, enabled: false },
+          { label: `${t("Sonraki kontrol")}: ${time(nextAt) || t("Planlanmadı")}`, enabled: false },
+        ] : []),
         {
           label: this.backend.state?.accounts ? t("Seçili hesabın otomatik kontrolü") : t("Otomatik profil kontrolü"),
           type: "checkbox",
           checked: selectedEnabled,
-          enabled: !!this.backend.ready && !this.backend.busy,
+          enabled: !idle,
           click: async () => {
             try {
               await this.backend.command("settings", { automatic: !selectedEnabled });
