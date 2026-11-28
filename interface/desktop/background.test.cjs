@@ -14,6 +14,9 @@ function setup() {
     setContextMenu(value) {
       this.menu = value;
     }
+    setImage(value) {
+      this.image = value;
+    }
     destroy() {
       this.destroyed = true;
     }
@@ -35,7 +38,8 @@ function setup() {
   const owner = new Background({
     Tray,
     Menu: { buildFromTemplate: (x) => x },
-    image: {},
+    image: { badge: "" },
+    badgeImage: (label) => ({ badge: label }),
     backend,
     clock: () => 100,
     showWindow: () => actions.push("show"),
@@ -163,4 +167,45 @@ test("changing display language refreshes the tray without touching automatic pr
   assert.equal(s.backend.state.settings.automatic, true);
   s.backend.state.settings.language = 'tr'; s.owner.update();
   assert.equal(s.owner.tray.menu[0].label, "Followtrail'i aç");
+});
+
+test("tray icon shows the selected account's unread count as 1-9 or 9+", () => {
+  const s = setup();
+  const unread = (count) => {
+    s.backend.state.historyMeta = { notificationCounts: { unread: { all: count } } };
+    s.owner.update();
+  };
+  assert.equal(s.owner.tray.image, undefined);
+  assert.doesNotMatch(s.owner.tray.tooltip, /okunmamış/);
+  unread(1);
+  assert.deepEqual(s.owner.tray.image, { badge: "1" });
+  assert.match(s.owner.tray.tooltip, /\n1 okunmamış bildirim$/);
+  unread(9);
+  assert.deepEqual(s.owner.tray.image, { badge: "9" });
+  unread(10);
+  assert.deepEqual(s.owner.tray.image, { badge: "9+" });
+  assert.match(s.owner.tray.tooltip, /10 okunmamış bildirim/);
+  s.backend.state.settings.language = "en";
+  unread(2);
+  assert.match(s.owner.tray.tooltip, /\n2 unread notifications$/);
+  unread(0);
+  assert.deepEqual(s.owner.tray.image, { badge: "" });
+  assert.doesNotMatch(s.owner.tray.tooltip, /unread/);
+});
+
+test("tray icon is replaced only when the badge changes and keeps the icon if a variant is missing", () => {
+  const s = setup();
+  let swaps = 0;
+  const setImage = s.owner.tray.setImage.bind(s.owner.tray);
+  s.owner.tray.setImage = (value) => { swaps++; setImage(value); };
+  s.backend.state.historyMeta = { notificationCounts: { unread: { all: 12 } } };
+  s.owner.update();
+  s.backend.state.historyMeta.notificationCounts.unread.all = 40;
+  s.owner.update();
+  assert.equal(swaps, 1);
+  s.owner.badgeImage = () => null;
+  s.backend.state.historyMeta.notificationCounts.unread.all = 3;
+  s.owner.update();
+  assert.equal(swaps, 1);
+  assert.deepEqual(s.owner.tray.image, { badge: "9+" });
 });

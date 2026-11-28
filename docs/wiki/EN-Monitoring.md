@@ -8,6 +8,8 @@ In **Settings**, enable automatic profile checks and, if needed, automatic follo
 
 Followtrail can keep monitoring in the Windows system tray while the computer is awake and online. Locking Windows still allows checks if the machine stays awake. **Quit completely**, sleep and shutdown stop checks. A disconnected computer cannot perform new checks.
 
+A small badge on the tray icon shows the selected account’s unread notifications (1–9, or **9+**); hovering the icon shows the exact count. If Windows keeps the icon under **Show hidden icons** (^), the badge is visible when that menu is open; drag the icon to the taskbar to keep it in view.
+
 ## Android
 
 For your own profile, open **Options → Check settings**. The default profile interval is five minutes and the setting can be adjusted. The Android background job is scheduled in 15-minute periods when background monitoring is enabled. Android can delay execution for system and battery conditions. Selecting one or five minutes does not change the system’s 15-minute job period. An active **Quick watch** session targets about one minute. Full list scans have their own timing.

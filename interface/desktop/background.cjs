@@ -5,6 +5,7 @@ class Background {
     Tray,
     Menu,
     image,
+    badgeImage = () => null,
     showWindow,
     quit,
     backend,
@@ -17,6 +18,9 @@ class Background {
     this.clock = clock;
     this.unschedule = unschedule;
     this.stopping = false;
+    this.image = image;
+    this.badgeImage = badgeImage;
+    this.badge = "";
     this.tray = new Tray(image);
     this.tray.on("click", showWindow);
     this.tray.on("double-click", showWindow);
@@ -55,7 +59,18 @@ class Background {
     const held = (this.backend.state?.backgroundMonitor || this.backend.state?.monitor)?.held;
     const language = this.backend.state?.settings.language || 'tr';
     const t = (message, ...values) => i18n.translate(message, values, language);
-    const menuState = JSON.stringify([enabled, selectedEnabled, this.backend.state?.activeAccountId, !!held, !!this.backend.ready, !!this.backend.busy, language]);
+    // Unread count of the selected account; Windows has no tray badge API, so
+    // the icon itself is swapped for a pre-rendered numbered variant.
+    const unread = Math.max(0, Number(this.backend.state?.historyMeta?.notificationCounts?.unread?.all) || 0);
+    const badge = unread === 0 ? "" : unread > 9 ? "9+" : String(unread);
+    if (badge !== this.badge) {
+      const image = badge ? this.badgeImage(badge) : this.image;
+      if (image) {
+        this.tray.setImage(image);
+        this.badge = badge;
+      }
+    }
+    const menuState = JSON.stringify([enabled, selectedEnabled, this.backend.state?.activeAccountId, !!held, !!this.backend.ready, !!this.backend.busy, language, unread]);
     if (menuState === this.menuState) return;
     const status = !this.backend.ready
       ? t("Yerel hizmet hazır değil")
@@ -64,7 +79,7 @@ class Background {
         : held
           ? t("Otomatik kontrol bekliyor")
           : t("Otomatik kontrol açık");
-    this.tray.setToolTip(`Followtrail — ${status}`);
+    this.tray.setToolTip(`Followtrail — ${status}` + (unread ? `\n${t("{0} okunmamış bildirim", unread)}` : ""));
     this.tray.setContextMenu(
       this.Menu.buildFromTemplate([
         { label: t("Followtrail'i aç"), click: this.showWindow },

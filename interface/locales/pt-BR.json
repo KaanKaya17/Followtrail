@@ -637,6 +637,11 @@
     "other": "{0} pessoas",
     "count": 0
   },
+  "{0} okunmamış bildirim": {
+    "one": "{0} notificação não lida",
+    "other": "{0} notificações não lidas",
+    "count": 0
+  },
   "{0} takipçi": {
     "one": "{0} seguidor",
     "other": "{0} seguidores",

@@ -20,6 +20,8 @@ Windows’ta **Özet → Kontrol durumu** kartının altındaki **İstek kotası
 
 Pencereyi kapatmak uygulamayı tepsiye alabilir. Kontrollerin sürmesi için Followtrail işlemi, bilgisayar ve ağ bağlantısı çalışıyor olmalıdır.
 
+Tepsi simgesindeki küçük rozet, seçili hesabın okunmamış bildirim sayısını gösterir (1–9, daha fazlası için **9+**); simgenin üzerine gelince tam sayı yazar. Windows simgeyi **Gizli simgeler** (^) menüsüne aldıysa rozet o menü açılınca görünür; her zaman görmek için simgeyi görev çubuğuna sürükleyebilirsin.
+
 Tepsi menüsündeki **Tamamen çık** uygulamayı durdurur. Uyku, bilgisayarın kapanması veya internet kesintisi sırasında yeni kontroller ve buna bağlı yeni değişiklik bildirimleri beklenmez.
 
 ## Android'in zamanlama farkı

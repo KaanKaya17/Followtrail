@@ -645,6 +645,11 @@
       "other": "{0} people",
       "count": 0
     },
+    "{0} okunmamış bildirim": {
+      "one": "{0} unread notification",
+      "other": "{0} unread notifications",
+      "count": 0
+    },
     "{0} takipçi": {
       "one": "{0} follower",
       "other": "{0} followers",
@@ -2383,6 +2388,11 @@
       "other": "{0} personas",
       "count": 0
     },
+    "{0} okunmamış bildirim": {
+      "one": "{0} notificación sin leer",
+      "other": "{0} notificaciones sin leer",
+      "count": 0
+    },
     "{0} takipçi": {
       "one": "{0} seguidor",
       "other": "{0} seguidores",
@@ -4119,6 +4129,11 @@
     "{0} kişi": {
       "one": "{0} pessoa",
       "other": "{0} pessoas",
+      "count": 0
+    },
+    "{0} okunmamış bildirim": {
+      "one": "{0} notificação não lida",
+      "other": "{0} notificações não lidas",
       "count": 0
     },
     "{0} takipçi": {

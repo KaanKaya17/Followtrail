@@ -546,20 +546,32 @@ else
       }
     };
     open();
-    const packagedIcon = path.join(__dirname, "tray.png");
-    const image = nativeImage.createFromPath(
-      existsSync(packagedIcon)
-        ? packagedIcon
-        : path.join(__dirname, "..", ".cache", "tray-icon.png"),
-    );
+    const packaged = existsSync(path.join(__dirname, "tray.png"));
+    const trayIcon = (suffix) =>
+      nativeImage.createFromPath(
+        packaged
+          ? path.join(__dirname, `tray${suffix}.png`)
+          : path.join(__dirname, "..", ".cache", `tray-icon${suffix}.png`),
+      );
+    const image = trayIcon("");
     if (image.isEmpty())
       throw new Error(
         "Followtrail tray icon is missing. Rebuild the desktop package.",
       );
+    const badgeImages = new Map();
+    // "1".."9" or "9+"; a missing variant keeps the current icon.
+    const badgeImage = (label) => {
+      if (!badgeImages.has(label)) {
+        const badged = trayIcon(`-badge-${label.replace("+", "plus")}`);
+        badgeImages.set(label, badged.isEmpty() ? null : badged);
+      }
+      return badgeImages.get(label);
+    };
     background = new Background({
       Tray,
       Menu,
       image,
+      badgeImage,
       showWindow,
       quit: () => app.quit(),
       backend,
