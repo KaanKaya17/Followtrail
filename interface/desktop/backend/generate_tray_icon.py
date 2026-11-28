@@ -45,6 +45,19 @@ def badge_image(label):
     ink=canvas.textbbox((0,0),label,font=font)
     canvas.text(((x0+x1-ink[0]-ink[2])/2,(y0+y1-ink[1]-ink[3])/2),label,font=font,fill='white')
     return badged.resize((64,64),Image.Resampling.LANCZOS)
+def overlay_image(label):
+    # Taskbar overlay: Windows draws it alone over the button's bottom-right
+    # corner at small-icon size, so it is only the badge, filling the square.
+    size=32*scale
+    overlay=Image.new('RGBA',(size,size),(0,0,0,0))
+    canvas=ImageDraw.Draw(overlay)
+    canvas.ellipse((0,0,size-1,size-1),fill=theme['colors']['coral'])
+    font=badge_font((24 if len(label)==1 else 17)*scale)
+    ink=canvas.textbbox((0,0),label,font=font)
+    canvas.text(((size-ink[0]-ink[2])/2,(size-ink[1]-ink[3])/2),label,font=font,fill='white')
+    return overlay.resize((32,32),Image.Resampling.LANCZOS)
 for label in BADGES:
-    badge_image(label).save(root/f".cache/tray-icon-badge-{label.replace('+','plus')}.png",format='PNG')
+    name=label.replace('+','plus')
+    badge_image(label).save(root/f".cache/tray-icon-badge-{name}.png",format='PNG')
+    overlay_image(label).save(root/f".cache/taskbar-badge-{name}.png",format='PNG')
 print('Tracker executable, window and tray icons rendered.')

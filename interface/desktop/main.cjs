@@ -560,18 +560,25 @@ else
       );
     const badgeImages = new Map();
     // "1".."9" or "9+"; a missing variant keeps the current icon.
-    const badgeImage = (label) => {
-      if (!badgeImages.has(label)) {
-        const badged = trayIcon(`-badge-${label.replace("+", "plus")}`);
-        badgeImages.set(label, badged.isEmpty() ? null : badged);
+    const cachedBadge = (kind, label, load) => {
+      const key = `${kind}:${label}`;
+      if (!badgeImages.has(key)) {
+        const badged = load(label.replace("+", "plus"));
+        badgeImages.set(key, badged.isEmpty() ? null : badged);
       }
-      return badgeImages.get(label);
+      return badgeImages.get(key);
     };
+    const badgeImage = (label) => cachedBadge("tray", label, (name) => trayIcon(`-badge-${name}`));
+    const overlayImage = (label) =>
+      cachedBadge("taskbar", label, (name) =>
+        nativeImage.createFromPath(path.join(__dirname, ...(packaged ? [] : ["..", ".cache"]), `taskbar-badge-${name}.png`)),
+      );
     background = new Background({
       Tray,
       Menu,
       image,
       badgeImage,
+      overlayImage,
       showWindow,
       openNotifications: () => {
         showWindow();

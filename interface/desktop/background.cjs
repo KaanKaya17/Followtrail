@@ -6,6 +6,7 @@ class Background {
     Menu,
     image,
     badgeImage = () => null,
+    overlayImage = () => null,
     showWindow,
     openNotifications = showWindow,
     quit,
@@ -21,7 +22,11 @@ class Background {
     this.stopping = false;
     this.image = image;
     this.badgeImage = badgeImage;
+    this.overlayImage = overlayImage;
     this.badge = "";
+    this.window = null;
+    this.overlay = "";
+    this.overlayLabel = "";
     this.tray = new Tray(image);
     this.tray.on("click", showWindow);
     this.tray.on("double-click", showWindow);
@@ -39,6 +44,21 @@ class Background {
         window.hide();
       }
     });
+    this.window = window;
+    this.setOverlay(this.overlay, this.overlayLabel, true);
+  }
+  // The same count on the taskbar button while the window has one; Windows
+  // clears the overlay with a null image.
+  setOverlay(badge, label, force = false) {
+    this.overlay = badge;
+    this.overlayLabel = label;
+    const shown = JSON.stringify([badge, label]);
+    // setOverlayIcon exists only on Windows.
+    if (!this.window?.setOverlayIcon || this.window.isDestroyed?.() || (!force && shown === this.shownOverlay)) return;
+    const image = badge ? this.overlayImage(badge) : null;
+    if (badge && !image) return;
+    this.window.setOverlayIcon(image, badge ? label : "");
+    this.shownOverlay = shown;
   }
   tick() {
     const monitor = this.backend.state?.backgroundMonitor || this.backend.state?.monitor;
@@ -72,6 +92,7 @@ class Background {
         this.badge = badge;
       }
     }
+    this.setOverlay(badge, unread ? t("{0} okunmamış bildirim", unread) : "");
     // Selected-account timing, as on the overview's check status card.
     const state = this.backend.state;
     const accountId = state?.account?.id;

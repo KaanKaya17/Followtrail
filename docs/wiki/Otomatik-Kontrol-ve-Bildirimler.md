@@ -20,7 +20,7 @@ Windows’ta **Özet → Kontrol durumu** kartının altındaki **İstek kotası
 
 Pencereyi kapatmak uygulamayı tepsiye alabilir. Kontrollerin sürmesi için Followtrail işlemi, bilgisayar ve ağ bağlantısı çalışıyor olmalıdır.
 
-Tepsi simgesindeki küçük rozet, seçili hesabın okunmamış bildirim sayısını gösterir (1–9, daha fazlası için **9+**); simgenin üzerine gelince tam sayı yazar. Windows simgeyi **Gizli simgeler** (^) menüsüne aldıysa rozet o menü açılınca görünür; her zaman görmek için simgeyi görev çubuğuna sürükleyebilirsin. Simgeye sağ tıklayınca **Bildirimler** pencereyi doğrudan bildirimler sayfasında açar, **Tümünü okundu olarak işaretle** pencereyi açmadan okundu yapar; menü seçili hesabın son ve sonraki kontrol zamanını da gösterir.
+Tepsi simgesindeki küçük rozet, seçili hesabın okunmamış bildirim sayısını gösterir (1–9, daha fazlası için **9+**); simgenin üzerine gelince tam sayı yazar. Pencere açık veya küçültülmüşken aynı sayı görev çubuğundaki Followtrail düğmesinin köşesinde de görünür. Windows simgeyi **Gizli simgeler** (^) menüsüne aldıysa rozet o menü açılınca görünür; her zaman görmek için simgeyi görev çubuğuna sürükleyebilirsin. Simgeye sağ tıklayınca **Bildirimler** pencereyi doğrudan bildirimler sayfasında açar, **Tümünü okundu olarak işaretle** pencereyi açmadan okundu yapar; menü seçili hesabın son ve sonraki kontrol zamanını da gösterir.
 
 Tepsi menüsündeki **Tamamen çık** uygulamayı durdurur. Uyku, bilgisayarın kapanması veya internet kesintisi sırasında yeni kontroller ve buna bağlı yeni değişiklik bildirimleri beklenmez.
 

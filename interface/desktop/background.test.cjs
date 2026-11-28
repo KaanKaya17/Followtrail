@@ -40,6 +40,7 @@ function setup() {
     Menu: { buildFromTemplate: (x) => x },
     image: { badge: "" },
     badgeImage: (label) => ({ badge: label }),
+    overlayImage: (label) => ({ overlay: label }),
     backend,
     clock: () => 100,
     showWindow: () => actions.push("show"),
@@ -255,4 +256,32 @@ test("tray menu leaves out check times before an account is connected", () => {
   s.owner.update();
   assert.ok(s.owner.tray.menu.some((row) => row.label === "Last checked: Not yet"));
   assert.ok(s.owner.tray.menu.some((row) => row.label === "Notifications"));
+});
+
+test("taskbar button shows the same unread badge and clears it at zero", () => {
+  const s = setup();
+  const window = new EventEmitter();
+  const overlays = [];
+  window.setOverlayIcon = (image, description) => overlays.push([image, description]);
+  s.backend.state.historyMeta = { notificationCounts: { unread: { all: 4 } } };
+  s.owner.update();
+  assert.equal(overlays.length, 0);
+  s.owner.attach(window);
+  assert.deepEqual(overlays, [[{ overlay: "4" }, "4 okunmamış bildirim"]]);
+  s.owner.update();
+  assert.equal(overlays.length, 1);
+  s.backend.state.historyMeta.notificationCounts.unread.all = 25;
+  s.owner.update();
+  assert.deepEqual(overlays.at(-1), [{ overlay: "9+" }, "25 okunmamış bildirim"]);
+  s.backend.state.settings.language = "en";
+  s.owner.update();
+  assert.deepEqual(overlays.at(-1), [{ overlay: "9+" }, "25 unread notifications"]);
+  s.backend.state.historyMeta.notificationCounts.unread.all = 0;
+  s.owner.update();
+  assert.deepEqual(overlays.at(-1), [null, ""]);
+  const count = overlays.length;
+  s.owner.overlayImage = () => null;
+  s.backend.state.historyMeta.notificationCounts.unread.all = 2;
+  s.owner.update();
+  assert.equal(overlays.length, count);
 });
