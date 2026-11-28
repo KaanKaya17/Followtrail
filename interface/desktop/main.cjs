@@ -573,6 +573,10 @@ else
       image,
       badgeImage,
       showWindow,
+      openNotifications: () => {
+        showWindow();
+        send({ type: "open_page", page: "notifications" });
+      },
       quit: () => app.quit(),
       backend,
     });

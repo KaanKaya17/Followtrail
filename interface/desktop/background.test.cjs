@@ -209,3 +209,50 @@ test("tray icon is replaced only when the badge changes and keeps the icon if a 
   assert.equal(swaps, 1);
   assert.deepEqual(s.owner.tray.image, { badge: "9+" });
 });
+
+test("tray menu opens notifications, marks the selected account read and shows check times", async () => {
+  const s = setup();
+  const at = (h, m) => new Date(2026, 10, 28, h, m).getTime() / 1000;
+  Object.assign(s.backend.state, {
+    account: { id: "100", observedAt: at(14, 20) },
+    monitor: { enabled: true, held: false, nextAt: at(14, 50) },
+    historyMeta: { notificationCounts: { unread: { all: 3 } } },
+  });
+  s.owner.clock = () => at(14, 30);
+  let opened = 0;
+  s.owner.openNotifications = () => opened++;
+  s.owner.update();
+  const menu = s.owner.tray.menu;
+  const item = (pattern) => menu.find((row) => pattern.test(row.label || ""));
+  item(/^Bildirimler \(3\)$/).click();
+  assert.equal(opened, 1);
+  const time = (h, m) => new Intl.DateTimeFormat("tr-TR", { timeStyle: "short" }).format(new Date(2026, 10, 28, h, m));
+  assert.equal(item(/^Son kontrol:/).label, `Son kontrol: ${time(14, 20)}`);
+  assert.equal(item(/^Sonraki kontrol:/).label, `Sonraki kontrol: ${time(14, 50)}`);
+  assert.equal(item(/^Son kontrol:/).enabled, false);
+  await item(/okundu/).click();
+  assert.deepEqual(s.calls.at(-1), { operation: "read_all_notifications", args: { accountId: "100" } });
+
+  s.backend.state.historyMeta.notificationCounts.unread.all = 0;
+  s.backend.state.monitor.held = true;
+  s.backend.state.account.observedAt = at(9, 5) - 86400;
+  s.owner.update();
+  assert.equal(s.owner.tray.menu.find((row) => /okundu/.test(row.label || "")).enabled, false);
+  assert.ok(s.owner.tray.menu.some((row) => row.label === "Bildirimler"));
+  assert.ok(s.owner.tray.menu.some((row) => row.label === "Sonraki kontrol: Planlanmadı"));
+  assert.doesNotMatch(s.owner.tray.menu.find((row) => /^Son kontrol:/.test(row.label || "")).label, new RegExp(`^Son kontrol: ${time(9, 5)}$`));
+
+  s.backend.busy = true; s.owner.update();
+  s.backend.state.historyMeta.notificationCounts.unread.all = 5; s.owner.update();
+  assert.equal(s.owner.tray.menu.find((row) => /okundu/.test(row.label || "")).enabled, false);
+});
+
+test("tray menu leaves out check times before an account is connected", () => {
+  const s = setup();
+  assert.equal(s.owner.tray.menu.some((row) => /kontrol:/.test(row.label || "")), false);
+  s.backend.state.settings.language = "en";
+  s.backend.state.account = { id: "100", observedAt: null };
+  s.owner.update();
+  assert.ok(s.owner.tray.menu.some((row) => row.label === "Last checked: Not yet"));
+  assert.ok(s.owner.tray.menu.some((row) => row.label === "Notifications"));
+});

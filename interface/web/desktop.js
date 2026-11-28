@@ -2290,6 +2290,10 @@
       notificationDialog(event.id);
       return;
     }
+    if (event.type === "open_page") {
+      if (Object.hasOwn(pages, event.page)) location.hash = event.page;
+      return;
+    }
     if (event.type === "open_requests") {
       if (data) requestsDialog();
       return;
