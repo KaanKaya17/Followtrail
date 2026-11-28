@@ -105,11 +105,16 @@ await cp(
   path.join(root, ".cache/tray-icon.png"),
   path.join(resources, "desktop/tray.png"),
 );
-for (const badge of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "9plus"])
+for (const badge of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "9plus"]) {
   await cp(
     path.join(root, `.cache/tray-icon-badge-${badge}.png`),
     path.join(resources, `desktop/tray-badge-${badge}.png`),
   );
+  await cp(
+    path.join(root, `.cache/taskbar-badge-${badge}.png`),
+    path.join(resources, `desktop/taskbar-badge-${badge}.png`),
+  );
+}
 for (const extension of ['png','ico'])
   await cp(path.join(root, `.cache/app-icon.${extension}`), path.join(resources, `desktop/app-icon.${extension}`));
 await brandWindows(path.join(output,'Followtrail.exe'),path.join(resources,'desktop/app-icon.ico'),version);
