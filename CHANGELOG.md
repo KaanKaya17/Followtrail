@@ -1,7 +1,8 @@
 # Değişiklikler
 
-## Yayımlanmamış
+## Windows 0.2.96 — 2026-11-28
 
+- **Tepside okunmamış bildirim sayısı:** Tepsi simgesindeki rozet, seçili hesabın okunmamış bildirimlerini 1–9 veya **9+** olarak gösterir; simgenin üzerine gelince tam sayı yazar. Bildirimler okununca rozet kalkar. Windows simgeyi **Gizli simgeler** (^) menüsüne aldıysa rozet o menü açıldığında görünür.
 - **Instagram Veri Arşivi → İçgörüler:** Açık ZIP’ten, hesap bağlamadan ve Instagram’a istek göndermeden beş görünüm hesaplanır. **Etkileşim:** takip ettiğin hesaplardan hiç veya son 12 ayda etkileşmediklerin, seni takip etmeyenler (takip süresiyle) ve en çok etkileştiklerin; beğeni, yorum, hikâye tepkisi ve kaydetmeler sayılır, mesajlar sayılmaz. **Etkinlik saatleri:** haftanın günü × saat ısı haritası. **Hesap güvenliği:** giriş kayıtları, cihazlar, farklı IP sayısı, parola ve gizlilik değişiklikleri; son 30 günde ilk kez görülen cihaz uyarısı, varsayılan olarak kısaltılmış IP. **Reklamlar:** etkinliğini kullanan reklamverenler, görülen/tıklanan reklamlar ve atanmış ilgi alanları. **Yıl özeti:** yıllık sayılar ve kullanıcı adı içermeyen, PNG olarak kaydedilebilen görsel.
 - Güncel dışa aktarımlarda gönderi sahibinin `label_values` içinde iç içe yazıldığı beğeni satırları da okunur. 24 MiB’den büyük veya okunamayan kaynaklar atlanır ve görünümde adıyla belirtilir.
 - **Instagram biçim değişikliği uyarısı:** Takip listeleri klasöründe tanınmayan bir liste dosyası varsa veya takipçi/takip edilen dosyaları beklenmedik bir klasördeyse **Arşiv kapsamı** bunu dosya adlarıyla gösterir; listeler artık sessizce 0 veya “Bu ZIP’te yok” görünmez. **GitHub’da bildir** yalnız dosya ve klasör adlarını içeren hazır bir hata kaydı açar.

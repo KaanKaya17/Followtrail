@@ -2,7 +2,14 @@
 
 [Kılavuz ana sayfası](Home.md) · [Değişiklik kaydı](../../CHANGELOG.md)
 
-**Son içerik denetimi: 19 Kasım 2026.** Bu sayfa, uygulanmış özelliklerle canlı ortamda doğrulanmış kapsamı ayırır.
+**Son içerik denetimi: 28 Kasım 2026.** Bu sayfa, uygulanmış özelliklerle canlı ortamda doğrulanmış kapsamı ayırır.
+
+## Windows 0.2.96
+
+28 Kasım’da Windows 0.2.96 yayımlandı. **Instagram Veri Arşivi → İçgörüler** açık ZIP’ten, hesap bağlamadan ve Instagram’a istek göndermeden beş görünüm hesaplar: etkileşim, etkinlik saatleri, hesap güvenliği, reklamlar ve yıl özeti. Arşiv kapsamı, Instagram’ın liste dosyalarının adını veya yerini değiştirdiğini dosya adlarıyla bildirir; bozuk tek bir ZIP dosyası artık bütün ekranı boşaltmaz. Tepsi simgesindeki rozet seçili hesabın okunmamış bildirim sayısını gösterir.
+
+- Windows 0.2.96: 46 paketli çevrimdışı kontrol, 392 Python ve 79 arayüz testi geçti; yayımlanan ZIP GitHub Actions’ta temiz çalıştırıcıda üretilip yeniden sınandı. EXE Authenticode imzası taşımıyor.
+- Android 0.1.103 bu değişiklikleri içermez.
 
 ## Windows 0.2.95 — Followtrail
 
@@ -173,6 +180,7 @@ Türkçe, English, Español ve Português (Brasil) paketleri bulunur. Sistem, a�
 
 ## Kurulum dosyasını nereden alabilirim?
 
+- [Windows 0.2.96 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.96)
 - [Windows 0.2.95 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.95)
 - [Windows 0.2.94 önceki ZIP’i](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.94)
 - [Windows 0.2.93 önceki ZIP’i](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.93)

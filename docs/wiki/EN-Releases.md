@@ -4,6 +4,8 @@
 
 ## Windows
 
+[Windows 0.2.96](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.96) adds **Instagram Data Archive → Insights**: five views computed from an open ZIP without signing in or sending requests to Instagram (engagement, activity hours, account security, ads and a year summary). Archive coverage now names list files that Instagram renamed or moved, and one corrupt file no longer empties the whole screen. A badge on the tray icon shows the selected account’s unread notifications. It passed 46 offline package checks, 392 Python and 79 interface tests; the published ZIP was built and checked again on a clean GitHub runner.
+
 [Windows 0.2.95](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.95) renames the project to **Followtrail**. The window, EXE (`Followtrail.exe`), Start menu shortcut and notifications use the new name; data folders, encrypted vaults and the backup format are unchanged, so an update opens existing records as they are. **Overview → Check status** now shows how many requests this account used in the last hour and the last 24 hours against the app’s own limits.
 
 [Windows 0.2.94](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.94) tells you when Instagram may have changed a read request: a profile or list read paused after three incompatible responses sends one Windows notification, the overview says earlier records are kept, and **Report to the developer** shows a report with no account data that you can copy or open as a GitHub issue draft. It passed 46 offline package checks, 7 read alert package checks, 368 Python and 77 interface tests.
