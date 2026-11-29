@@ -64,6 +64,8 @@ class WebPendingConnectionTest {
             WindowInspector.getGlobalWindowViews().filter { it.isShown && owner(it) === a }.flatMap(::all).filterIsInstance<Button>()
                 .single { it.id == android.R.id.button1 && it.text == a.getString(R.string.web_pending_forget) }.performClick()
         }
+        // AlertDialog posts the button's listener to the main looper; let it run before checking.
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
         assertNull(WebSessions(context).pending()); assertEquals(existing, SessionVault(context).read())
         assertEquals(0L, gate.attempts()); assertEquals(pause, gate.blockedUntil())
     }
