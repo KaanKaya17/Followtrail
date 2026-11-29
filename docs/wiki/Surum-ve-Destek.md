@@ -2,7 +2,14 @@
 
 [Kılavuz ana sayfası](Home.md) · [Değişiklik kaydı](../../CHANGELOG.md)
 
-**Son içerik denetimi: 28 Kasım 2026.** Bu sayfa, uygulanmış özelliklerle canlı ortamda doğrulanmış kapsamı ayırır.
+**Son içerik denetimi: 29 Kasım 2026.** Bu sayfa, uygulanmış özelliklerle canlı ortamda doğrulanmış kapsamı ayırır.
+
+## Windows 0.2.97
+
+29 Kasım’da Windows 0.2.97 yayımlandı. Tepsi simgesine sağ tıklayınca **Bildirimler (3)** uygulamayı doğrudan bildirimler sayfasında açar, **Tümünü okundu olarak işaretle** seçili hesabın bildirimlerini pencereyi açmadan okundu yapar; menü seçili hesabın son ve sonraki kontrol zamanını da gösterir. Pencere açıkken veya küçültülmüşken görev çubuğundaki Followtrail düğmesi de tepsideki rozetle aynı okunmamış sayısını gösterir.
+
+- Windows 0.2.97: 46 paketli çevrimdışı kontrol, 392 Python ve 83 arayüz testi geçti; yayımlanan ZIP GitHub Actions’ta temiz çalıştırıcıda üretilip yeniden sınandı. EXE Authenticode imzası taşımıyor.
+- Android 0.1.103 bu değişiklikleri içermez.
 
 ## Windows 0.2.96
 
@@ -180,6 +187,7 @@ Türkçe, English, Español ve Português (Brasil) paketleri bulunur. Sistem, a�
 
 ## Kurulum dosyasını nereden alabilirim?
 
+- [Windows 0.2.97 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.97)
 - [Windows 0.2.96 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.96)
 - [Windows 0.2.95 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.95)
 - [Windows 0.2.94 önceki ZIP’i](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.94)

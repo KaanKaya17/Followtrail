@@ -4,6 +4,8 @@
 
 ## Windows
 
+[Windows 0.2.97](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.97) adds quick access from the tray. Right-click the tray icon: **Notifications (3)** opens the app on the Notifications page, **Mark all as read** clears the selected account's notifications without opening the window, and two rows show its last and next check. While the window is open or minimized, the taskbar button shows the same unread count as the tray badge. It passed 46 offline package checks, 392 Python and 83 interface tests; the published ZIP was built and checked again on a clean GitHub runner.
+
 [Windows 0.2.96](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.96) adds **Instagram Data Archive → Insights**: five views computed from an open ZIP without signing in or sending requests to Instagram (engagement, activity hours, account security, ads and a year summary). Archive coverage now names list files that Instagram renamed or moved, and one corrupt file no longer empties the whole screen. A badge on the tray icon shows the selected account’s unread notifications. It passed 46 offline package checks, 392 Python and 79 interface tests; the published ZIP was built and checked again on a clean GitHub runner.
 
 [Windows 0.2.95](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.95) renames the project to **Followtrail**. The window, EXE (`Followtrail.exe`), Start menu shortcut and notifications use the new name; data folders, encrypted vaults and the backup format are unchanged, so an update opens existing records as they are. **Overview → Check status** now shows how many requests this account used in the last hour and the last 24 hours against the app’s own limits.

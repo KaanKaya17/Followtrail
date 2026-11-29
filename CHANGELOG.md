@@ -1,6 +1,6 @@
 # Değişiklikler
 
-## Yayımlanmamış
+## Windows 0.2.97 — 2026-11-29
 
 - **Görev çubuğunda okunmamış bildirim sayısı:** Pencere açıkken veya küçültülmüşken görev çubuğundaki Followtrail düğmesinin köşesinde de tepsideki rozetle aynı sayı (1–9, **9+**) görünür; bildirimler okununca kalkar. Pencere tepsiye gizlendiğinde görev çubuğu düğmesi olmadığı için rozet yalnız tepside kalır.
 - **Tepsi menüsü kısayolları:** Sağ tık menüsünde **Bildirimler (3)** pencereyi doğrudan bildirimler sayfasında açar; **Tümünü okundu olarak işaretle** seçili hesabın bildirimlerini pencereyi açmadan okundu yapar. Menü ayrıca seçili hesabın son ve sonraki kontrol zamanını gösterir (bugünse yalnız saat).
