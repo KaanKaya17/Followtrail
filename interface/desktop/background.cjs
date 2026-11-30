@@ -46,6 +46,9 @@ class Background {
     });
     this.window = window;
     this.setOverlay(this.overlay, this.overlayLabel, true);
+    // hide() removes the taskbar button and show() creates a new one without
+    // the overlay, so set it again each time the window comes back.
+    window.on("show", () => this.setOverlay(this.overlay, this.overlayLabel, true));
   }
   // The same count on the taskbar button while the window has one; Windows
   // clears the overlay with a null image.

@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## Yayımlanmamış
+
+- **Görev çubuğu rozeti düzeltildi:** Pencere tepsiye kapatılıp yeniden açıldığında Windows görev çubuğu düğmesini yeniden oluşturuyor ve rozet kayboluyordu; artık pencere her göründüğünde okunmamış sayısı yeniden yazılır.
+- **Liste bildirimlerinde kişiler:** Bildirim kartı hangi listenin değiştiğini yazar (**Takipçi listesi** / **Takip edilen listesi**). Yeni görülen ve son kayıtta olmayan hesaplar profil fotoğrafı (yerelde yoksa baş harfler), kullanıcı adı ve görünen adla gösterilir; tıklayınca kişinin profil paneli açılır. **Değişen hesapları gör** listesindeki satırlar da aynı şekilde açılır.
+- Bildirimden açılan profil paneli Instagram’a kendiliğinden istek göndermez, kayıtlı bilgileri gösterir; güncel bilgi için **Profili kontrol et** kullanılır.
+
 ## Windows 0.2.97 — 2026-11-29
 
 - **Görev çubuğunda okunmamış bildirim sayısı:** Pencere açıkken veya küçültülmüşken görev çubuğundaki Followtrail düğmesinin köşesinde de tepsideki rozetle aynı sayı (1–9, **9+**) görünür; bildirimler okununca kalkar. Pencere tepsiye gizlendiğinde görev çubuğu düğmesi olmadığı için rozet yalnız tepside kalır.

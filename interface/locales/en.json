@@ -797,6 +797,9 @@
   "Profil kaydedildi.": "Profile saved.",
   "Profil okunuyor…": "Reading profile…",
   "Takip edilen": "Following",
+  "Takipçi listesi": "Followers list",
+  "Takip edilen listesi": "Following list",
+  "Instagram’a istek gönderilmedi; kayıtlı bilgiler gösteriliyor. Güncel bilgi için Profili kontrol et.": "No request was sent to Instagram; showing saved information. Use Check profile for current details.",
   "hesap": "accounts",
   "{0} hesap · Sayfa {1}": {
     "one": "{0} account · Page {1}",

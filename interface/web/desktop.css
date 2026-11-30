@@ -605,6 +605,7 @@ select {
   padding: 22px;
   width: 100%;
   text-align: left;
+  cursor: pointer;
 }
 .notification-log-row.unread {
   border-left: 4px solid var(--violet);
@@ -981,10 +982,19 @@ summary:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
 .notification-list-preview > span { display: grid; gap: 5px; }
 .notification-list-preview strong { color: var(--ink); font-size: 13px; font-weight: 550; }
 .notification-member-names { font-size: 12px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.notification-member-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.member-chip { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-align: left; }
+.member-chip:hover { background: var(--hover-surface); }
+.member-chip .avatar { width: 28px; height: 28px; font-size: 11px; }
+.member-chip > span { display: grid; min-width: 0; line-height: 1.3; }
+.member-chip strong, .notification-list-preview .member-chip strong { overflow: hidden; color: var(--ink); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.member-chip small { overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .notification-more { font-size: 12px; }
 .notification-card-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 .notification-card-footer > small { color: var(--muted); font-size: 11px; }
-.notification-card-footer > span { display: flex; align-items: center; gap: 4px; color: var(--violet); font-size: 12px; }
+.notification-card-footer > .notification-details-link { display: flex; align-items: center; gap: 4px; padding: 0; background: none; color: var(--violet); font-size: 12px; }
+.member-link { padding: 0; background: none; color: var(--violet); font-weight: 550; }
+.member-link:hover { text-decoration: underline; }
 .notification-card-footer .icon { width: 14px; height: 14px; }
 .notifications-page > .button { margin-top: 20px; }
 .notifications-page #notifications-operation:has(#operation-root:not(:empty)) { margin-bottom: 20px; }
