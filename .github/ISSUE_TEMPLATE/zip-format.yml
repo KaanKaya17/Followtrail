@@ -13,7 +13,7 @@ body:
     id: app-version
     attributes:
       label: Followtrail sürümü
-      description: Ayarlar ekranının altında veya sol alttaki sürüm etiketinde görünür. Örneğin 0.2.97.
+      description: Ayarlar ekranının altında veya sol alttaki sürüm etiketinde görünür. Örneğin 0.2.98.
     validations:
       required: true
   - type: input

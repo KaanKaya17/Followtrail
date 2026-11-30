@@ -2,7 +2,14 @@
 
 [Kılavuz ana sayfası](Home.md) · [Değişiklik kaydı](../../CHANGELOG.md)
 
-**Son içerik denetimi: 29 Kasım 2026.** Bu sayfa, uygulanmış özelliklerle canlı ortamda doğrulanmış kapsamı ayırır.
+**Son içerik denetimi: 30 Kasım 2026.** Bu sayfa, uygulanmış özelliklerle canlı ortamda doğrulanmış kapsamı ayırır.
+
+## Windows 0.2.98
+
+30 Kasım’da Windows 0.2.98 yayımlandı. Pencere tepsiye kapatılıp yeniden açıldığında görev çubuğundaki okunmamış rozeti artık kaybolmuyor (0.2.97’de kayboluyordu). Liste bildirimleri hangi listenin değiştiğini yazar (**Takipçi listesi** / **Takip edilen listesi**); yeni görülen ve son kayıtta olmayan hesaplar kayıtlı fotoğraf veya baş harflerle profil olarak görünür, tıklayınca profil paneli açılır. Bildirimden açılan profil paneli Instagram’a kendiliğinden istek göndermez; güncel bilgi için **Profili kontrol et** kullanılır.
+
+- Windows 0.2.98: 46 paketli çevrimdışı kontrol, 392 Python ve 85 arayüz testi geçti; yayımlanan ZIP GitHub Actions’ta temiz çalıştırıcıda üretilip yeniden sınandı. EXE Authenticode imzası taşımıyor.
+- Android 0.1.103 bu değişiklikleri içermez.
 
 ## Windows 0.2.97
 
@@ -187,6 +194,7 @@ Türkçe, English, Español ve Português (Brasil) paketleri bulunur. Sistem, a�
 
 ## Kurulum dosyasını nereden alabilirim?
 
+- [Windows 0.2.98 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.98)
 - [Windows 0.2.97 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.97)
 - [Windows 0.2.96 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.96)
 - [Windows 0.2.95 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.95)

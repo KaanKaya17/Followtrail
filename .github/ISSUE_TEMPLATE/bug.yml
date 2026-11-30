@@ -8,7 +8,7 @@ body:
     id: version
     attributes:
       label: Uygulama sürümü ve platform
-      description: Örneğin Windows 0.2.97 veya Android 0.1.103, Android 13. Hesap adı gerekmez.
+      description: Örneğin Windows 0.2.98 veya Android 0.1.103, Android 13. Hesap adı gerekmez.
     validations:
       required: true
   - type: textarea
