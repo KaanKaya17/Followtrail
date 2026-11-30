@@ -55,7 +55,7 @@ try {
     await page.screenshot({path:path.join(output,'profil-baglantilari.png')});
     await page.keyboard.press('Escape');
     await page.goto(entry+'#notifications');
-    await page.locator('[data-action="notification-log"]').first().click();
+    await page.locator('.notification-details-link').first().click();
     await page.locator('.change-log-details').waitFor();
     assert.equal(await page.getByText('Bildirim için seçili',{exact:true}).count(),3);
     assert.equal((await page.locator('body').innerText()).includes('\uFFFD'),false);

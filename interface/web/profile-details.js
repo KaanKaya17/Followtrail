@@ -12,6 +12,8 @@
       if(inflight) {schedule(250);return;}
       const cached=fresh(view.known) ? view.known : cache.get(view.accountId+':'+view.id);
       if(!view.force && fresh(cached)){view.render({phase:'ready',profile:cached});return;}
+      // Opened from a notification: show local data only until the user asks for a read.
+      if(view.manual && !view.force){view.render({phase:'idle'});return;}
       const ready=availability();
       if(ready.stop) {view.render({phase:'error',error:ready.stop});return;}
       if(ready.wait>0) {view.render({phase:'waiting',seconds:Math.ceil(ready.wait/1000)});schedule(Math.min(ready.wait,1000));return;}

@@ -47,7 +47,7 @@ try {
  assert.match(await mixed.locator('.notification-more').innerText(),/1/);
  await type('lists').click();await waitHistory(page);assert.equal(await main.count(),0);assert.equal(await mixed.count(),1);
  assert.equal(await mixed.locator('.notification-change').first().locator('.notification-list-preview').count(),1);
- assert.match(await mixed.innerText(),/@qa.new700, @qa.new701/);assert.doesNotMatch(await mixed.innerText(),/@qa.new702/);
+ assert.deepEqual(await mixed.locator('.notification-list-preview > span:first-child .member-chip strong').allInnerTexts(),['@qa.new700','@qa.new701']);assert.doesNotMatch(await mixed.innerText(),/@qa.new702/);
  assert.match(await mixed.innerText(),/ve 1 hesap daha/);
  await mixed.screenshot({path:path.join(output,'mixed-list-card.png')});
  await mixed.click();await page.locator('.change-log-details > li').first().waitFor();assert.equal(await page.locator('.change-log-details > li').count(),4);

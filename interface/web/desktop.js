@@ -114,6 +114,12 @@
     element: operationRoot, t, date, number: num, button, icon,
   });
   const idattr = (id) => `data-id="${esc(id)}"`;
+  // People named in list-change records; person() falls back to them so the profile panel opens for unsaved accounts.
+  const listMembers = new Map();
+  const memberData = (m) => `data-action="person" data-manual="true" ${idattr(m.id)} data-username="${esc(m.username)}" data-name="${esc(m.name || '')}"`;
+  const memberLink = (m) => m?.id ? `<button type="button" class="member-link" ${memberData(m)}>@${esc(m.username)}</button>` : '@' + esc(m?.username);
+  const memberChip = (m) => m?.id ? `<button type="button" class="member-chip" ${memberData(m)}>${avatar(person(m.id) || m)}<span><strong>@${esc(m.username)}</strong>${m.name ? `<small>${esc(m.name)}</small>` : ''}</span></button>` : '@' + esc(m?.username);
+  const listLabel = (value) => value?.direction === 'followers' ? t("Takipçi listesi") : value?.direction === 'following' ? t("Takip edilen listesi") : t("Liste taraması");
   const netDisabled = () => (busy || !data?.connected ? "disabled" : "");
   const listPhotos=window.TrackerListPhotos.create({
     request:args=>api.command('list_avatar',args),
@@ -175,7 +181,7 @@
     if(personView?.id===id && personView.accountId===data?.activeAccountId)return personView.profile;
     const member=listPager.state.items.find(p=>p.id===id);
     if(member)return member;
-    return data?.access?.find((c) => c.id === id) || null;
+    return data?.access?.find((c) => c.id === id) || listMembers.get(id) || null;
   }
   function avatar(p, large = false) {
     if (
@@ -511,13 +517,13 @@
   }
   function notificationRows() { return notificationPages.state.items; }
   function notificationCount(type=ui.notificationType) {return data.historyMeta.notificationCounts[ui.notificationFilter][type];}
-  function changePreview(change,multiple=false) {
-    const kind=change.category,label=t(change.label),prefix=multiple?`<small class="notification-change-owner">@${esc(change.username)}</small>`:'';
+  function changePreview(change,multiple=false,links=false) {
+    const kind=change.category,label=kind==='lists' && change.label==='Liste taraması'?listLabel(change.after):t(change.label),prefix=multiple?`<small class="notification-change-owner">@${esc(change.username)}</small>`:'';
     const before=change.before?.[kind],after=change.after?.[kind];
     let detail='';
     if(kind==='lists') {
       const value=change.after || {};
-      const names=(members,total)=>Array.isArray(members) && members.length ? `<span class="notification-member-names">${members.slice(0,2).map(member=>'@'+esc(member.username)).join(', ')}${total>2?' · '+t("ve {0} hesap daha",num(total-2)):''}</span>`:'';
+      const names=(members,total)=>Array.isArray(members) && members.length ? `<span class="notification-member-names ${links?'notification-member-chips':''}">${members.slice(0,2).map(links?memberChip:m=>'@'+esc(m.username)).join(links?'':', ')}${total>2?`<span>${links?'':' · '}${t("ve {0} hesap daha",num(total-2))}</span>`:''}</span>`:'';
       detail=`<span class="notification-list-preview"><span><strong>${t("{0} yeni görülen",num(value.added))}</strong>${names(value.membersAdded,value.added)}</span><span><strong>${t("{0} son kayıtta yok",num(value.removed))}</strong>${names(value.membersRemoved,value.removed)}</span>${value.returned?`<span><strong>${t("{0} geri döndü",num(value.returned))}</strong></span>`:''}</span>`;
     } else if(Number.isFinite(before) && Number.isFinite(after)) {
       const difference=after-before;
@@ -539,7 +545,7 @@
       return score(a)-score(b);
     });
     const unread=entry.readAt==null;
-    return `<button class="notification-log-row notification-card card ${unread?'unread':''}" data-action="notification-log" ${idattr(entry.id)}>${image}<span class="notification-log-copy"><span class="notification-card-heading"><strong>${esc(logHeading(entry))}</strong><time datetime="${new Date(entry.at*1000).toISOString()}">${esc(date(entry.at))}</time></span><span class="notification-card-state">${unread?'<span class="notification-unread-dot" aria-hidden="true"></span>':''}${unread?t("Okunmamış"):t("Okundu")}</span><span class="notification-preview">${ranked.slice(0,3).map(change=>changePreview(change,multiple)).join('')}</span>${ranked.length>3?`<span class="notification-more">${t("{0} değişiklik daha",num(ranked.length-3))}</span>`:''}<span class="notification-card-footer"><small>${entry.desktopEligible?t("Windows bildirimi için seçildi"):t("Yalnız uygulama kaydı")}</small><span>${t("Ayrıntıları gör")}${icon('chevron')}</span></span></span></button>`;
+    return `<article class="notification-log-row notification-card card ${unread?'unread':''}" data-action="notification-log" ${idattr(entry.id)}>${image}<span class="notification-log-copy"><span class="notification-card-heading"><strong>${esc(logHeading(entry))}</strong><time datetime="${new Date(entry.at*1000).toISOString()}">${esc(date(entry.at))}</time></span><span class="notification-card-state">${unread?'<span class="notification-unread-dot" aria-hidden="true"></span>':''}${unread?t("Okunmamış"):t("Okundu")}</span><span class="notification-preview">${ranked.slice(0,3).map(change=>changePreview(change,multiple,true)).join('')}</span>${ranked.length>3?`<span class="notification-more">${t("{0} değişiklik daha",num(ranked.length-3))}</span>`:''}<span class="notification-card-footer"><small>${entry.desktopEligible?t("Windows bildirimi için seçildi"):t("Yalnız uygulama kaydı")}</small><button type="button" class="notification-details-link">${t("Ayrıntıları gör")}${icon('chevron')}</button></span></span></article>`;
   }
   function notifications() {
     const rows=notificationRows(),unread=data.historyMeta.notificationCounts.unread.all;
@@ -551,7 +557,7 @@
     if (!entry) return;
     const selected = new Set(entry.selectedChangeIds);
     dialog(
-      `<span class="dialog-symbol lavender">${icon("bell")}</span><span class="eyebrow">${esc(date(entry.at))}</span><h2 id="dialog-title">${esc(logHeading(entry))}</h2><p>${t("Aynı kontrolün bütün değişiklikleri aşağıda. Kapalı bildirim türleri de kayıtta gösterilir.")}</p><ol class="change-log-details">${entry.changes.map((change) => `<li><div class="section-heading"><div><strong>@${esc(change.username)} · ${esc(t(change.label))}</strong><p>${esc(date(change.at))}</p></div><span class="badge ${selected.has(change.eventId) ? "mint" : "neutral"}">${selected.has(change.eventId) ? t("Bildirim için seçili") : t("Yalnız kayıtta")}</span></div>${change.category === "access" ? `<p>${esc(stored(change.title))}</p>${accessPanel(change.personId, change.after)}` : change.category === "lists" ? listChangePreview(change.after,change.eventId) : `<div class="change-values"><div><span>${t("Önceki kontrol")}</span><strong>${esc(valueText(change.before))}</strong></div><div><span>${t("Yeni kontrol")}</span><strong>${esc(valueText(change.after))}</strong></div></div>`}</li>`).join("")}</ol><p class="dialog-note">${t("{0} Kayıt zamanı kesin olay saati değildir.", entry.desktopEnabledAtCheck ? t("Bu kontrol sırasında genel Windows bildirimleri açıktı.") : t("Bu kontrol sırasında genel Windows bildirimleri kapalıydı."))}</p>`,
+      `<span class="dialog-symbol lavender">${icon("bell")}</span><span class="eyebrow">${esc(date(entry.at))}</span><h2 id="dialog-title">${esc(logHeading(entry))}</h2><p>${t("Aynı kontrolün bütün değişiklikleri aşağıda. Kapalı bildirim türleri de kayıtta gösterilir.")}</p><ol class="change-log-details">${entry.changes.map((change) => `<li><div class="section-heading"><div><strong>@${esc(change.username)} · ${esc(change.category === "lists" ? listLabel(change.after) : t(change.label))}</strong><p>${esc(date(change.at))}</p></div><span class="badge ${selected.has(change.eventId) ? "mint" : "neutral"}">${selected.has(change.eventId) ? t("Bildirim için seçili") : t("Yalnız kayıtta")}</span></div>${change.category === "access" ? `<p>${esc(stored(change.title))}</p>${accessPanel(change.personId, change.after)}` : change.category === "lists" ? listChangePreview(change.after,change.eventId) : `<div class="change-values"><div><span>${t("Önceki kontrol")}</span><strong>${esc(valueText(change.before))}</strong></div><div><span>${t("Yeni kontrol")}</span><strong>${esc(valueText(change.after))}</strong></div></div>`}</li>`).join("")}</ol><p class="dialog-note">${t("{0} Kayıt zamanı kesin olay saati değildir.", entry.desktopEnabledAtCheck ? t("Bu kontrol sırasında genel Windows bildirimleri açıktı.") : t("Bu kontrol sırasında genel Windows bildirimleri kapalıydı."))}</p>`,
       true,
     );
     if (entry.readAt == null && !busy)
@@ -580,7 +586,7 @@
     if (value?.added == null) return `<p>${t("İlk kayıt bir başlangıçtır.")}</p>`;
     if (!Array.isArray(value?.membersAdded))
       return `<p>${t("Yeni görülen hesaplar")}: ${num(value?.added)} · ${t("Son kontrolde görünmeyenler")}: ${num(value?.removed)}</p><p class="field-hint">${t("Bu eski kayıtta kişi adları saklanmamış.")}</p>`;
-    const preview = (members, label) => members.length ? `<p><strong>${esc(label)}</strong> ${members.slice(0, 3).map(p => '@' + esc(p.username)).join(', ')}${members.length > 3 ? ' · ' + t("ve {0} hesap daha", num(members.length - 3)) : ''}</p>` : '';
+    const preview = (members, label) => members.length ? `<p><strong>${esc(label)}</strong> ${members.slice(0, 3).map(memberLink).join(', ')}${members.length > 3 ? ' · ' + t("ve {0} hesap daha", num(members.length - 3)) : ''}</p>` : '';
     const back=new Set(value.returnedIds || []);
     return `<div class="list-change-preview">${preview(value.membersAdded,t("Yeni görülen hesaplar"))}${preview(value.membersRemoved,t("Son kontrolde görünmeyenler"))}${back.size ? `<p><strong>${t("Geri dönenler")}</strong> ${num(back.size)}</p>` : ''}${button(t("Değişen hesapları gör"), "list-changes", "people", "secondary", idattr(id))}</div>`;
   }
@@ -597,7 +603,7 @@
     const rows=visibleAdded.slice(offset,offset+size).map(person => [person,true]);
     rows.push(...visibleRemoved.slice(Math.max(0,offset-visibleAdded.length),Math.max(0,offset+size-visibleAdded.length)).map(person => [person,false]));
     const ownerUsername=value.ownerUsername || person(change.personId)?.username;
-    dialog(`<span class="dialog-symbol lavender">${icon("people")}</span><h2 id="dialog-title">${t("Liste değişiklikleri")}</h2><p>${ownerUsername ? '@'+esc(ownerUsername)+' · ' : ''}${value.direction === 'followers' ? t("Takipçiler") : t("Takip edilen")}</p><p>${esc(date(value.previousAt))} → ${esc(date(change.at))}</p><div class="compare-summary list-change-filters"><button class="compare-stat mint" data-action="list-change-filter" ${idattr(id)} data-value="added" aria-pressed="${kind === 'added'}"><strong>${num(added.length)}</strong><span>${t("Yeni görülen hesaplar")}</span></button><button class="compare-stat peach" data-action="list-change-filter" ${idattr(id)} data-value="removed" aria-pressed="${kind === 'removed'}"><strong>${num(removed.length)}</strong><span>${t("Son kontrolde görünmeyenler")}</span></button></div><button class="text-button" data-action="list-change-filter" ${idattr(id)} data-value="all" aria-pressed="${kind === 'all'}">${t("Tümü")}</button><div class="list-change-pagination"><span>${t("{0}–{1} / {2} hesap",num(total ? offset+1 : 0),num(Math.min(offset+size,total)),num(total))}</span>${button(t("Önceki sayfa"),'list-change-page',null,'secondary',`${idattr(id)} data-value="${offset-size}" data-kind="${kind}" ${offset ? '' : 'disabled'}`)}${button(t("Sonraki sayfa"),'list-change-page',null,'secondary',`${idattr(id)} data-value="${offset+size}" data-kind="${kind}" ${offset+size < total ? '' : 'disabled'}`)}</div><ol class="member-change-list">${rows.map(([p,isAdded])=>`<li><span><strong>@${esc(p.username)}</strong><small>${esc(p.name || '')}</small></span>${isAdded && (value.returnedIds || []).includes(p.id) ? `<span class="badge lavender">${t("Geri döndü")}</span>` : `<span class="badge ${isAdded ? 'mint' : 'peach'}">${isAdded ? t("Yeni görülen hesaplar") : t("Son kontrolde görünmeyenler")}</span>`}</li>`).join('')}</ol>`,true);
+    dialog(`<span class="dialog-symbol lavender">${icon("people")}</span><h2 id="dialog-title">${t("Liste değişiklikleri")}</h2><p>${ownerUsername ? '@'+esc(ownerUsername)+' · ' : ''}${value.direction === 'followers' ? t("Takipçiler") : t("Takip edilen")}</p><p>${esc(date(value.previousAt))} → ${esc(date(change.at))}</p><div class="compare-summary list-change-filters"><button class="compare-stat mint" data-action="list-change-filter" ${idattr(id)} data-value="added" aria-pressed="${kind === 'added'}"><strong>${num(added.length)}</strong><span>${t("Yeni görülen hesaplar")}</span></button><button class="compare-stat peach" data-action="list-change-filter" ${idattr(id)} data-value="removed" aria-pressed="${kind === 'removed'}"><strong>${num(removed.length)}</strong><span>${t("Son kontrolde görünmeyenler")}</span></button></div><button class="text-button" data-action="list-change-filter" ${idattr(id)} data-value="all" aria-pressed="${kind === 'all'}">${t("Tümü")}</button><div class="list-change-pagination"><span>${t("{0}–{1} / {2} hesap",num(total ? offset+1 : 0),num(Math.min(offset+size,total)),num(total))}</span>${button(t("Önceki sayfa"),'list-change-page',null,'secondary',`${idattr(id)} data-value="${offset-size}" data-kind="${kind}" ${offset ? '' : 'disabled'}`)}${button(t("Sonraki sayfa"),'list-change-page',null,'secondary',`${idattr(id)} data-value="${offset+size}" data-kind="${kind}" ${offset+size < total ? '' : 'disabled'}`)}</div><ol class="member-change-list">${rows.map(([p,isAdded])=>`<li>${memberChip(p)}${isAdded && (value.returnedIds || []).includes(p.id) ? `<span class="badge lavender">${t("Geri döndü")}</span>` : `<span class="badge ${isAdded ? 'mint' : 'peach'}">${isAdded ? t("Yeni görülen hesaplar") : t("Son kontrolde görünmeyenler")}</span>`}</li>`).join('')}</ol>`,true);
   }
   function needsReconnect() {
     return !!data.account && (!data.connected || data.lastError?.code === 'session');
@@ -1539,7 +1545,7 @@
     const p=person(id);if(!p)return;
     const previous=personView?.id===id && personView.accountId===data.activeAccountId ? personView : null;
     const source=carry.source || previous?.source || null;
-    const view={id,accountId:data.activeAccountId,profile:p,source,avatar:carry.avatar || previous?.avatar || (source ? listPhotos.peek(source) : null)};
+    const view={id,accountId:data.activeAccountId,profile:p,source,manual:carry.manual ?? previous?.manual ?? false,avatar:carry.avatar || previous?.avatar || (source ? listPhotos.peek(source) : null)};
     const own=id===data.account?.id,saved=data.people.find(person=>person.id===id),managed=own || !!saved;
     const draft=previous?{group:document.getElementById('person-group')?.value,note:document.getElementById('person-note')?.value,
       open:document.querySelector('.profile-personal')?.open}:null;
@@ -1585,7 +1591,7 @@
       if(personView===view && view.accountId===data.activeAccountId && response?.ok)paintMembership(response.membership);
     }).catch(()=>{});
     if(source && !view.avatar)listPhotos.get(source).then(result=>{if(personView===view && result?.avatar)receivePersonPhoto(source,result.avatar);});
-    profileDetails.open({id,accountId:view.accountId,known:p},state=>{
+    profileDetails.open({id,accountId:view.accountId,known:p,manual:view.manual},state=>{
       if(personView!==view)return;
       if(state.profile) {
         view.profile=state.profile;
@@ -1594,7 +1600,7 @@
         if(counts)counts.textContent=commonListCounts(state.profile);
       }
       const note=document.getElementById('person-detail-status');
-      note.textContent=state.phase==='loading' ? t("Profil bilgileri getiriliyor…") : state.phase==='waiting' ? t("Profil bilgileri {0} saniye sonra okunacak.",state.seconds) : state.phase==='busy' ? t("Diğer işlem tamamlanınca profil okunacak.") : state.phase==='error' ? userError(state.error) || t("İşlem tamamlanamadı.") : '';
+      note.textContent=state.phase==='idle' ? t("Instagram’a istek gönderilmedi; kayıtlı bilgiler gösteriliyor. Güncel bilgi için Profili kontrol et.") : state.phase==='loading' ? t("Profil bilgileri getiriliyor…") : state.phase==='waiting' ? t("Profil bilgileri {0} saniye sonra okunacak.",state.seconds) : state.phase==='busy' ? t("Diğer işlem tamamlanınca profil okunacak.") : state.phase==='error' ? userError(state.error) || t("İşlem tamamlanamadı.") : '';
       note.classList.toggle('warning',state.phase==='error');
     });
   }
@@ -1897,7 +1903,8 @@
         });
         break;
       case "person":
-        personDialog(id,{showAccess:target.dataset.showAccess==='true',avatar:target.querySelector('.avatar img')?.getAttribute('src'),source:target.dataset.photoScan ?
+        if (!person(id) && target.dataset.username) listMembers.set(id, {id, username: target.dataset.username, name: target.dataset.name || ''});
+        personDialog(id,{manual:target.dataset.manual==='true',showAccess:target.dataset.showAccess==='true',avatar:target.querySelector('.avatar img')?.getAttribute('src'),source:target.dataset.photoScan ?
           {accountId:data.activeAccountId,ownerId:target.dataset.photoOwner || ui.owner || data.account?.id,direction:ui.direction,scanId:target.dataset.photoScan,id} : null});
         break;
       case "wayback":

@@ -56,3 +56,14 @@ test('finishing an older read does not fetch a newly opened profile whose saved 
  finish(result('200',timer.now()));await timer.advance(1000);
  assert.deepEqual(calls,['200']);assert.equal(seen.at(-1).profile.id,'201');model.close();
 });
+test('a manual drawer shows local data and reads Instagram only after an explicit retry',async()=>{
+ const timer=clock(),calls=[],seen=[];
+ const model=details.create({...timer,load:async args=>{calls.push(args);return result(args.id,timer.now());}});
+ model.open({accountId:'100',id:'300',manual:true},s=>seen.push(s));await timer.advance(5000);
+ assert.equal(calls.length,0);assert.deepEqual(seen.map(s=>s.phase),['idle']);
+ model.retry();await timer.advance(0);
+ assert.equal(calls.length,1);assert.equal(calls[0].manual,true);assert.equal(seen.at(-1).phase,'ready');
+ // A fresh cached read is still shown without asking again.
+ model.close();model.open({accountId:'100',id:'300',manual:true},s=>seen.push(s));await timer.advance(0);
+ assert.equal(calls.length,1);assert.equal(seen.at(-1).phase,'ready');model.close();
+});

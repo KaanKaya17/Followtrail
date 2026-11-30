@@ -33,7 +33,7 @@ try {
  await person('300');assert.match(await evidence.innerText(),/İki kontrolde de bulunamadı/);
  assert.match(await evidence.innerText(),/kullanıcı adı değiştirilmiş olabilir/);
  assert.match(await evidence.innerText(),/ad değişikliğiyle birlikte engelleme/);checks.push('Double absence explains deactivation, deletion and rename-plus-block uncertainty');await close();
- await page.locator('.sidebar a[href="#notifications"]').click();await page.locator('.notification-log-row').first().click();
+ await page.locator('.sidebar a[href="#notifications"]').click();await page.locator('.notification-log-row .notification-details-link').first().click();
  assert.match(await page.getByRole('dialog').innerText(),/Oturumsuz karşılaştırma/);checks.push('Notification log retains the exact comparison evidence');await close();
  await page.evaluate(()=>window.TrackerDesktop.command('settings',{language:'en'}));await app.close();app=null;
  app=await electron.launch({executablePath:path.join(root,`artifacts/Followtrail-Desktop-${version}/Followtrail.exe`),args:[`--tracker-test-home=${home}`],env});

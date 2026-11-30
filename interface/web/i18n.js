@@ -805,6 +805,9 @@
     "Profil kaydedildi.": "Profile saved.",
     "Profil okunuyor…": "Reading profile…",
     "Takip edilen": "Following",
+    "Takipçi listesi": "Followers list",
+    "Takip edilen listesi": "Following list",
+    "Instagram’a istek gönderilmedi; kayıtlı bilgiler gösteriliyor. Güncel bilgi için Profili kontrol et.": "No request was sent to Instagram; showing saved information. Use Check profile for current details.",
     "hesap": "accounts",
     "{0} hesap · Sayfa {1}": {
       "one": "{0} account · Page {1}",
@@ -2548,6 +2551,9 @@
     "Profil kaydedildi.": "Perfil guardado.",
     "Profil okunuyor…": "Leyendo perfil…",
     "Takip edilen": "Siguiendo",
+    "Takipçi listesi": "Lista de seguidores",
+    "Takip edilen listesi": "Lista de seguidos",
+    "Instagram’a istek gönderilmedi; kayıtlı bilgiler gösteriliyor. Güncel bilgi için Profili kontrol et.": "No se envió ninguna solicitud a Instagram; se muestra la información guardada. Usa Consultar perfil para ver datos actuales.",
     "hesap": "cuentas",
     "{0} hesap · Sayfa {1}": {
       "one": "{0} cuenta · Página {1}",
@@ -4291,6 +4297,9 @@
     "Profil kaydedildi.": "Perfil salvo.",
     "Profil okunuyor…": "Lendo perfil…",
     "Takip edilen": "Seguindo",
+    "Takipçi listesi": "Lista de seguidores",
+    "Takip edilen listesi": "Lista de contas seguidas",
+    "Instagram’a istek gönderilmedi; kayıtlı bilgiler gösteriliyor. Güncel bilgi için Profili kontrol et.": "Nenhuma solicitação foi enviada ao Instagram; mostrando as informações salvas. Use Verifique o perfil para ver dados atuais.",
     "hesap": "contas",
     "{0} hesap · Sayfa {1}": {
       "one": "{0} conta · Página {1}",

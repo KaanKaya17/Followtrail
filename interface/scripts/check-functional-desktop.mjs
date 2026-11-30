@@ -369,13 +369,13 @@ try {
   });
   await check('Own and watched list logs show escaped frozen names with bounded pagination and local profile navigation', async () => {
     await page.locator('.sidebar nav a[href="#notifications"]').click();
-    await page.locator('[data-id="qa-named-own"]').click();
+    await page.locator('[data-id="qa-named-own"] .notification-details-link').click();
     await page.getByRole('dialog').getByRole('button',{name:'Değişen hesapları gör',exact:true}).click();
     assert.equal(await page.locator('.member-change-list li').count(),2);
     assert.match(await page.getByRole('dialog').innerText(),/@qa\.203/);
     assert.match(await page.getByRole('dialog').innerText(),/@qa\.200/);
     await page.keyboard.press('Escape');
-    await page.locator('[data-id="qa-named-watched"]').click();
+    await page.locator('[data-id="qa-named-watched"] .notification-details-link').click();
     await page.getByRole('dialog').getByRole('button',{name:'Değişen hesapları gör',exact:true}).click();
     assert.equal(await page.locator('.member-change-list li').count(),100);
     assert.match(await page.getByRole('dialog').innerText(),/Unsafe <img/);
@@ -398,7 +398,7 @@ try {
       await page.locator('.sidebar nav a[href="#settings"]').click();
       await page.locator('#app-language').selectOption(language);
       await page.locator('.sidebar nav a[href="#notifications"]').click();
-      await page.locator('[data-id="qa-named-watched"]').click();
+      await page.locator('[data-id="qa-named-watched"] .notification-details-link').click();
       await page.getByRole('dialog').locator('[data-action="list-changes"]').click();
       await page.setViewportSize({width:390,height:844});
       assert.equal(await page.getByRole('dialog').evaluate(node=>node.scrollWidth>node.clientWidth+1),false);

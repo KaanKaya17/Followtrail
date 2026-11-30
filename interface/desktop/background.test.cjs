@@ -285,3 +285,24 @@ test("taskbar button shows the same unread badge and clears it at zero", () => {
   s.owner.update();
   assert.equal(overlays.length, count);
 });
+
+test("taskbar badge is set again when a hidden window is shown", () => {
+  // Windows drops the overlay with the taskbar button on hide().
+  const s = setup();
+  const window = new EventEmitter();
+  const overlays = [];
+  window.setOverlayIcon = (image, description) => overlays.push([image, description]);
+  s.owner.attach(window);
+  s.backend.state.historyMeta = { notificationCounts: { unread: { all: 3 } } };
+  s.owner.update();
+  const count = overlays.length;
+  s.owner.update();
+  assert.equal(overlays.length, count);
+  window.emit("show");
+  assert.equal(overlays.length, count + 1);
+  assert.deepEqual(overlays.at(-1), [{ overlay: "3" }, "3 okunmamış bildirim"]);
+  s.backend.state.historyMeta.notificationCounts.unread.all = 0;
+  s.owner.update();
+  window.emit("show");
+  assert.deepEqual(overlays.at(-1), [null, ""]);
+});
