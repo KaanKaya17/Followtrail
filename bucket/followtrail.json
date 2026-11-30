@@ -1,5 +1,5 @@
 {
-    "version": "0.2.97",
+    "version": "0.2.98",
     "description": "Local, open-source tool for reviewing your Instagram data export and follow history. Not affiliated with Instagram or Meta.",
     "homepage": "https://github.com/KaanKaya17/Followtrail",
     "license": "MIT",
@@ -9,11 +9,11 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/KaanKaya17/Followtrail/releases/download/windows-v0.2.97/Followtrail-Desktop-0.2.97.zip",
-            "hash": "7e7977d6152325080e7383d80e4c436c275be44be0d5709a36c5c70b6e969fba"
+            "url": "https://github.com/KaanKaya17/Followtrail/releases/download/windows-v0.2.98/Followtrail-Desktop-0.2.98.zip",
+            "hash": "c383604dc53523be39832554f178e00f9ac8c79133e5328af4ca1cda9106641e"
         }
     },
-    "extract_dir": "Followtrail-Desktop-0.2.97",
+    "extract_dir": "Followtrail-Desktop-0.2.98",
     "shortcuts": [
         [
             "Followtrail.exe",

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
+PackageIdentifier: KaanKaya.Followtrail
+PackageVersion: 0.2.98
+MinimumOSVersion: 10.0.17763.0
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+- RelativeFilePath: Followtrail-Desktop-0.2.98\Followtrail.exe
+  PortableCommandAlias: followtrail
+# Electron loads resources next to the real EXE, so winget adds the folder to
+# PATH instead of linking the EXE from another directory.
+ArchiveBinariesDependOnPath: true
+ReleaseDate: 2026-11-30
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/KaanKaya17/Followtrail/releases/download/windows-v0.2.98/Followtrail-Desktop-0.2.98.zip
+  InstallerSha256: C383604DC53523BE39832554F178E00F9AC8C79133E5328AF4CA1CDA9106641E
+ManifestType: installer
+ManifestVersion: 1.10.0
