@@ -1,6 +1,6 @@
 # Değişiklikler
 
-## Yayımlanmamış
+## Windows 0.2.99 — 2026-12-01
 
 - **İstek kotasının yenilenme zamanı:** Özet ekranındaki **İstek kotası** bölümünde her çubuğun altında, yeni istek gönderilmezse sayacın ne zaman sıfırlanacağı (**Sıfırlanır: …**) yazar. Sınır doluysa en eski isteğin düşüp yeniden yer açılacağı zaman (**Dolu · yer açılır: …**) gösterilir. Sayaçların kayan pencere olduğu, yani her isteğin 1 saat ve 24 saat sonra kendiliğinden düştüğü de açıklamaya eklendi.
 

@@ -4,6 +4,8 @@
 
 ## Windows
 
+[Windows 0.2.99](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.99) shows when the request quota recovers. Under each meter in the overview's **Request quota** block, **Resets** gives the time the counter empties if nothing new is sent; when the limit is reached, **Full · room again** gives the time the oldest request drops off. The counters roll: each request drops off on its own after 1 hour and after 24 hours. The budget limits are unchanged.
+
 [Windows 0.2.98](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.98) keeps the unread badge on the taskbar button after the window is closed to the tray and reopened (0.2.97 lost it). List-change notifications now name the list (**Followers list** / **Following list**) and show new and missing accounts as profile chips with a saved photo or initials; a chip opens the profile panel. A profile panel opened from a notification shows saved data only and reads Instagram only after **Check profile**. It passed 46 offline package checks, 392 Python and 85 interface tests; the published ZIP was built and checked again on a clean GitHub runner.
 
 [Windows 0.2.97](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.97) adds quick access from the tray. Right-click the tray icon: **Notifications (3)** opens the app on the Notifications page, **Mark all as read** clears the selected account's notifications without opening the window, and two rows show its last and next check. While the window is open or minimized, the taskbar button shows the same unread count as the tray badge. It passed 46 offline package checks, 392 Python and 83 interface tests; the published ZIP was built and checked again on a clean GitHub runner.
