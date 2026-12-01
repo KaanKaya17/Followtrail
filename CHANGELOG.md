@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## Yayımlanmamış
+
+- **İstek kotasının yenilenme zamanı:** Özet ekranındaki **İstek kotası** bölümünde her çubuğun altında, yeni istek gönderilmezse sayacın ne zaman sıfırlanacağı (**Sıfırlanır: …**) yazar. Sınır doluysa en eski isteğin düşüp yeniden yer açılacağı zaman (**Dolu · yer açılır: …**) gösterilir. Sayaçların kayan pencere olduğu, yani her isteğin 1 saat ve 24 saat sonra kendiliğinden düştüğü de açıklamaya eklendi.
+
 ## Windows 0.2.98 — 2026-11-30
 
 - **Görev çubuğu rozeti düzeltildi:** Pencere tepsiye kapatılıp yeniden açıldığında Windows görev çubuğu düğmesini yeniden oluşturuyor ve rozet kayboluyordu; artık pencere her göründüğünde okunmamış sayısı yeniden yazılır.

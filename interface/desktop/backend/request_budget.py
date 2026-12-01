@@ -37,13 +37,26 @@ def available_at(times, now, limits):
 
 
 def usage(gate, owner, now):
-    """Requests counted against each window right now; future stamps after a clock rollback still count."""
+    """Requests counted against each window right now; future stamps after a clock rollback still count.
+
+    Windows roll, so nothing resets on the clock: ``*FreeAt`` is when a full
+    window first has room again and ``*ClearAt`` is when it empties if no new
+    request is sent. Both are 0 when they do not apply."""
     def used(times, window):
         return sum(1 for t in times if t > now - window)
+
+    def free_at(times, window, limit):
+        inside = [t for t in times if t > now - window]
+        return inside[-limit] + window if len(inside) >= limit else 0
+
+    def clear_at(times, window):
+        return times[-1] + window if times and times[-1] > now - window else 0
     mine = gate.get('accountRequestTimes', {}).get(owner, []) if owner else []
     shared = gate.get('requestTimes', [])
     return {'accountHourUsed': used(mine, 3600), 'accountDayUsed': used(mine, 86400),
-            'sharedHourUsed': used(shared, 3600), 'sharedDayUsed': used(shared, 86400)}
+            'sharedHourUsed': used(shared, 3600), 'sharedDayUsed': used(shared, 86400),
+            'accountHourFreeAt': free_at(mine, 3600, ACCOUNT[0]), 'accountDayFreeAt': free_at(mine, 86400, ACCOUNT[1]),
+            'accountHourClearAt': clear_at(mine, 3600), 'accountDayClearAt': clear_at(mine, 86400)}
 
 
 def reserve(times, now):
