@@ -4,6 +4,14 @@
 
 **Son içerik denetimi: 1 Aralık 2026.** Bu sayfa, uygulanmış özelliklerle canlı ortamda doğrulanmış kapsamı ayırır.
 
+## Windows 0.2.100
+
+1 Aralık’ta Windows 0.2.100 yayımlandı. Ayarlar’daki yeni **Kendi hesabımı otomatik kontrol et** anahtarıyla bağlı hesap otomatik profil kontrolünden ve otomatik liste karşılaştırmasından çıkarılabilir; bu durumda yalnız **İzlemeye al** seçili kişiler kontrol edilir. Kendi hesabın Özet’ten elle yenilenebilir. Kaybolan takipçi incelemesi kendi hesabının kontrolüne bağlıdır ve anahtar kapalıyken kendiliğinden başlamaz. Anahtar varsayılan olarak açıktır.
+
+- Windows 0.2.100: 46 paketli çevrimdışı kontrol, 395 Python ve 86 arayüz testi geçti. EXE Authenticode imzası taşımıyor.
+- Android 0.1.103 bu değişiklikleri içermez.
+- [Windows 0.2.100 herkese açık ZIP](https://github.com/KaanKaya17/Followtrail/releases/tag/windows-v0.2.100)
+
 ## Windows 0.2.99
 
 1 Aralık’ta Windows 0.2.99 yayımlandı. Özet ekranındaki **İstek kotası** bölümü artık her çubuğun altında kotanın ne zaman yenileneceğini gösterir: yeni istek gönderilmezse sayacın sıfırlanacağı zaman (**Sıfırlanır**) ya da sınır doluysa en eski isteğin düşüp yeniden yer açılacağı zaman (**Dolu · yer açılır**). Sayaçlar kayan penceredir; her istek 1 saat ve 24 saat sonra kendiliğinden düşer. İstek bütçesinin sınırları değişmedi.

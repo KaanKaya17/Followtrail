@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## Windows 0.2.100 — 2026-12-01
+
+- **Kendi hesabını otomatik kontrolden çıkarma:** Ayarlar’daki yeni **Kendi hesabımı otomatik kontrol et** anahtarı kapatılınca bağlı hesap otomatik profil kontrolüne ve otomatik liste karşılaştırmasına girmez; yalnız **İzlemeye al** seçili kişiler kontrol edilir. Kendi hesabını Özet’ten elle yenileyebilirsin. Kaybolan takipçi incelemesi kendi hesabının kontrolüne bağlı olduğu için anahtar kapalıyken kendiliğinden başlamaz. Anahtar varsayılan olarak açıktır; güncellemeden sonra mevcut davranış değişmez.
+
 ## Windows 0.2.99 — 2026-12-01
 
 - **İstek kotasının yenilenme zamanı:** Özet ekranındaki **İstek kotası** bölümünde her çubuğun altında, yeni istek gönderilmezse sayacın ne zaman sıfırlanacağı (**Sıfırlanır: …**) yazar. Sınır doluysa en eski isteğin düşüp yeniden yer açılacağı zaman (**Dolu · yer açılır: …**) gösterilir. Sayaçların kayan pencere olduğu, yani her isteğin 1 saat ve 24 saat sonra kendiliğinden düştüğü de açıklamaya eklendi.
