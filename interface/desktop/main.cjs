@@ -181,6 +181,7 @@ function validate(operation, args) {
       "notifications",
       "automatic",
       "automaticLists",
+      "automaticOwn",
       "interval",
       "investigateMissing",
       "historyRetentionDays",

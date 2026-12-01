@@ -15,6 +15,8 @@ PLAN_VERSION = 7
 
 def initialize(data):
     data['settings'].setdefault('automaticLists', bool(data['settings'].get('automatic')))
+    # Older vaults always checked the connected account automatically.
+    data['settings'].setdefault('automaticOwn', True)
     # Older scans persisted the wire parser's empty end marker in partial
     # drafts. The vault owns absence as None, including after a count mismatch.
     for record in data['lists'].values():
@@ -84,7 +86,7 @@ def next_job(data, now):
     if not data['settings'].get('automaticLists'):
         return None
     own = data['account']
-    owners = ([own] if own else []) + list(data['people'].values())
+    owners = ([own] if own and data['settings'].get('automaticOwn', True) else []) + list(data['people'].values())
     profile_paused = read_health.paused(data, 'profile')
     tasks = [task for owner in owners for task in plan(data, now, owner)
              if task['dueAt'] is not None and (owner is own or owner.get('watching') or task['initial'])

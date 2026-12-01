@@ -1034,7 +1034,7 @@ class Engine:
             if type(args['language']) is not str or args['language'] not in localization.LANGUAGES:
                 raise AppFailure('input', 'Dil değeri geçersiz.')
             settings['language'] = args['language']
-        for key in ('compact', 'notifications', 'automatic', 'automaticLists', 'investigateMissing'):
+        for key in ('compact', 'notifications', 'automatic', 'automaticLists', 'automaticOwn', 'investigateMissing'):
             if key in args:
                 if type(args[key]) is not bool:
                     raise AppFailure('input', 'Ayar değeri geçersiz.')
@@ -1079,7 +1079,7 @@ class Engine:
         """One owner for per-profile deadlines and optional investigation cadence."""
         d = self.data
         candidates = [] if read_health.paused(d, 'profile') else (
-            ([d['account']] if d['account'] else []) + [p for p in d['people'].values() if p.get('watching')])
+            ([d['account']] if d['account'] and d['settings']['automaticOwn'] else []) + [p for p in d['people'].values() if p.get('watching')])
         interval = d['settings']['interval'] * 60
         budget_at = request_budget.profile_next_at(d['gate'], self.budget_owner(), self.clock())
         profiles = sorted([(max(max(p.get('observedAt') or 0, d['automaticAttempts'].get(p['id'], 0)) + interval, budget_at), p['id'])

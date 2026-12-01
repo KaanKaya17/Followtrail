@@ -1746,5 +1746,7 @@
   "Instagram dışa aktarım biçimini değiştirmiş olabilir": "Instagram may have changed its export format",
   "Bu ZIP’te Followtrail’in henüz tanımadığı liste dosyaları var. Bu listeler özete ve karşılaştırmaya dahil edilmedi.": "This ZIP contains list files Followtrail does not recognise yet. They are not included in the overview or comparison.",
   "Takipçi veya takip edilen dosyaları beklenen klasörde değil. Instagram klasör adını değiştirmiş olabilir; bu yüzden listeler okunmadı.": "The follower or following files are not in the expected folder. Instagram may have renamed it, so the lists were not read.",
-  "Rapor yalnız dosya ve klasör adlarını içerir; dosya içeriği veya kullanıcı adı gönderilmez.": "The report contains only file and folder names; no file contents or usernames are sent."
+  "Rapor yalnız dosya ve klasör adlarını içerir; dosya içeriği veya kullanıcı adı gönderilmez.": "The report contains only file and folder names; no file contents or usernames are sent.",
+  "Kendi hesabımı otomatik kontrol et": "Check my account automatically",
+  "Kapalıyken kendi hesabın otomatik profil kontrolüne ve liste karşılaştırmasına girmez; yalnız İzlemeye al seçili kişiler kontrol edilir. Özet’ten elle yenileyebilirsin. Kaybolan takipçi incelemesi kendi hesabının kontrolüne bağlıdır.": "When off, your own account is left out of automatic profile checks and list comparisons; only people with Watch profile turned on are checked. You can still refresh it from Overview. Missing-follower investigation depends on checks of your own account."
 }

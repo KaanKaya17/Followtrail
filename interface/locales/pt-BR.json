@@ -1746,5 +1746,7 @@
   "Instagram dışa aktarım biçimini değiştirmiş olabilir": "O Instagram pode ter mudado o formato da exportação",
   "Bu ZIP’te Followtrail’in henüz tanımadığı liste dosyaları var. Bu listeler özete ve karşılaştırmaya dahil edilmedi.": "Este ZIP contém arquivos de listas que o Followtrail ainda não reconhece. Eles não entram no resumo nem na comparação.",
   "Takipçi veya takip edilen dosyaları beklenen klasörde değil. Instagram klasör adını değiştirmiş olabilir; bu yüzden listeler okunmadı.": "Os arquivos de seguidores ou seguindo não estão na pasta esperada. O Instagram pode tê-la renomeado, então as listas não foram lidas.",
-  "Rapor yalnız dosya ve klasör adlarını içerir; dosya içeriği veya kullanıcı adı gönderilmez.": "O relatório contém apenas nomes de arquivos e pastas; nenhum conteúdo ou nome de usuário é enviado."
+  "Rapor yalnız dosya ve klasör adlarını içerir; dosya içeriği veya kullanıcı adı gönderilmez.": "O relatório contém apenas nomes de arquivos e pastas; nenhum conteúdo ou nome de usuário é enviado.",
+  "Kendi hesabımı otomatik kontrol et": "Verificar minha conta automaticamente",
+  "Kapalıyken kendi hesabın otomatik profil kontrolüne ve liste karşılaştırmasına girmez; yalnız İzlemeye al seçili kişiler kontrol edilir. Özet’ten elle yenileyebilirsin. Kaybolan takipçi incelemesi kendi hesabının kontrolüne bağlıdır.": "Quando desativado, sua própria conta fica fora das verificações automáticas de perfil e das comparações de listas; apenas as pessoas com Monitorar ativado são verificadas. Você ainda pode atualizá-la no Resumo. A revisão de seguidores desaparecidos depende das verificações da sua conta."
 }

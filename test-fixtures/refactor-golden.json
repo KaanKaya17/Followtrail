@@ -877,6 +877,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -980,6 +981,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -1809,6 +1811,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -1912,6 +1915,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -2816,6 +2820,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -2983,6 +2988,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -4098,6 +4104,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -5277,6 +5284,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -6350,6 +6358,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -7655,6 +7664,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -8755,6 +8765,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -10197,6 +10208,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -11174,6 +11186,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -12616,6 +12629,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -13593,6 +13607,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -15053,6 +15068,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -16058,6 +16074,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -17581,6 +17598,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -18588,6 +18606,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -20175,6 +20194,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -21188,6 +21208,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -22799,6 +22820,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -23810,6 +23832,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -25433,6 +25456,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -26641,6 +26665,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -28679,6 +28704,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -29686,6 +29712,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -31724,6 +31751,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -32767,6 +32795,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -34807,6 +34836,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -35867,6 +35897,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -37930,6 +37961,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -39031,6 +39063,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -41162,6 +41195,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -42220,6 +42254,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -44367,6 +44402,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -45408,6 +45444,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -47555,6 +47592,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -48596,6 +48634,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -50745,6 +50784,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -51792,6 +51832,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -53932,6 +53973,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -54979,6 +55021,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -57119,6 +57162,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -58167,6 +58211,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -60307,6 +60352,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -61660,6 +61706,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -63904,6 +63951,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -65282,6 +65330,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -67596,6 +67645,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -68866,6 +68916,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -71195,6 +71246,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -72476,6 +72528,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -74818,6 +74871,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -76189,6 +76243,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -78570,6 +78625,7 @@
    "settings": {
     "automatic": true,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -79601,6 +79657,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -81754,6 +81811,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -82788,6 +82846,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -84954,6 +85013,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -85988,6 +86048,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -88163,6 +88224,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -89002,6 +89064,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -90838,6 +90901,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -91671,6 +91735,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -93507,6 +93572,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": true,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -93802,6 +93868,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": false,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,
@@ -93914,6 +93981,7 @@
    "settings": {
     "automatic": false,
     "automaticLists": false,
+    "automaticOwn": true,
     "compact": false,
     "dailyRetentionDays": 0,
     "historyRetentionDays": 0,

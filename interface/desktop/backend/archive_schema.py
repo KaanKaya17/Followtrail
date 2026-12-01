@@ -23,7 +23,8 @@ def blank(gate=None):
     result = {'version': 1, 'account': None, 'session': None, 'people': {},
             'history': {}, 'lists': {}, 'events': [], 'gate': gate or {},
             'settings': {'compact': False, 'notifications': False, 'automatic': False, 'interval': DEFAULT_INTERVAL_MINUTES,
-                         'investigateMissing': False, 'language': 'tr', 'theme': 'system', 'automaticLists': False},
+                         'investigateMissing': False, 'language': 'tr', 'theme': 'system', 'automaticLists': False,
+                         'automaticOwn': True},
             'access': {}, 'accessPlan': {'status': 'idle'}, 'lastAutomaticTask': 'profile',
             'notificationRules': {}, 'notificationLog': [],
             'wayback': {'profiles': {}, 'images': {}},
@@ -112,7 +113,7 @@ def validate_archive(d):
             raise ValueError('gate')
     if type(d['settings'].get('interval')) is not int or d['settings']['interval'] not in CONTROL_INTERVALS:
         raise ValueError('settings')
-    for key in ('automatic', 'notifications', 'compact'):
+    for key in ('automatic', 'notifications', 'compact', 'automaticOwn'):
         if type(d['settings'].get(key)) is not bool:
             raise ValueError('settings')
     if d['settings'].get('language') not in localization.LANGUAGES:

@@ -172,7 +172,7 @@ Bir liste taraması, başlangıç profil okuması ve her sayfa için ayrı API i
 
 ## Engellenme şüphesi / Erişim kontrolleri
 
-**Ayarlar → Kaybolan kayıtlı takipçileri incele** ile açılır. Otomatik çalışma için **Otomatik profil kontrolü**, Windows uyarısı için **Windows bildirimleri** de açık olmalı. Yeni seçenek kapalı gelir; önceki tercihler ve hesap kayıtları korunur.
+**Ayarlar → Kaybolan kayıtlı takipçileri incele** ile açılır. Otomatik çalışma için **Otomatik profil kontrolü** ve **Kendi hesabımı otomatik kontrol et**, Windows uyarısı için **Windows bildirimleri** de açık olmalı. Yeni seçenek kapalı gelir; önceki tercihler ve hesap kayıtları korunur.
 
 Önce kendi takipçi listenin bir tamamlanmış başlangıç kaydını oluştur. Sonraki profil gözleminde takipçi sayısı düşerse, ayar açıkken yeni bir tam takipçi taraması sıraya girer. İki tamamlanmış kendi takipçi kaydında eksilen **Kaydedilen Profiller'de kayıtlı hesaplar** erişim inceleme kuyruğuna alınır. Tek başına sayı düşüşü veya kısmi liste kimseyi engellemiş saymaz. Başlangıç listesi yoksa Takip Listeleri'de eksik önkoşul görünür. Liste taraması yavaşsa diğer profil kontrolleri de bekler; her API isteği için ortak 6–10 saniyelik rastgele aralık rezervasyonu korunur.
 

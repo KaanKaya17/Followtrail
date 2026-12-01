@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import list_preparation
 from engine import Engine
 from network import AppFailure, parse_profile
 from test_backend import FakeClient, profile
@@ -101,6 +102,33 @@ class ScheduleTests(unittest.TestCase):
             bad = copy.deepcopy(reopened.data); bad['automaticAttempts'] = {'100': value}
             reopened.vault.save(bad)
             with self.assertRaises(ValueError): Engine(self.home.name)
+
+    def test_own_account_can_be_left_out_of_automatic_checks(self):
+        self.assertTrue(self.e.data['settings']['automaticOwn'])
+        self.e.run('settings', {'automaticOwn': False, 'automaticLists': False})
+        profiles, _, _ = self.e.automatic_plan()
+        self.assertEqual(sorted(identity for _, identity in profiles), ['200', '300'])
+        self.assertEqual(self.e.monitor_status()['profileCount'], 2)
+        self.tick(300, '200')
+        self.tick(315, '300')
+        self.e.data['settings']['automaticLists'] = True
+        people = self.e.data['people']
+        self.e.data['people'] = {}
+        self.assertIsNone(list_preparation.next_job(self.e.data, self.now))
+        self.e.data['settings']['automaticOwn'] = True
+        self.assertEqual(list_preparation.next_job(self.e.data, self.now)['ownerId'], '100')
+        self.e.data['people'] = people
+        with self.assertRaises(AppFailure):
+            self.e.run('settings', {'automaticOwn': 'no'})
+
+    def test_existing_vault_keeps_checking_own_account(self):
+        old = copy.deepcopy(self.e.data)
+        old['settings'].pop('automaticOwn')
+        self.e.vault.save(old)
+        self.assertTrue(Engine(self.home.name, clock=lambda: self.now).data['settings']['automaticOwn'])
+        bad = copy.deepcopy(old); bad['settings']['automaticOwn'] = 1
+        self.e.vault.save(bad)
+        with self.assertRaises(ValueError): Engine(self.home.name)
 
     def test_removing_person_removes_reserved_attempt(self):
         self.e.data['automaticAttempts']['200'] = self.now
